@@ -1,0 +1,6 @@
+{
+  "name": "Mirror Split",
+  "description": "Fast-paced dual-world arcade game where you control two mirrored orbs across 50+ escalating levels and Endless Rush.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,36 @@
+<resources>
+    <string name="app_name">Mirror Split</string>
+    <string name="tagline">Two worlds. One reflex.</string>
+    <string name="play_levels">Play Levels</string>
+    <string name="endless_rush">Endless</string>
+    <string name="skins_shop">Skins</string>
+    <string name="daily_challenge">Daily</string>
+    <string name="settings_title">Settings</string>
+    <string name="sound_label">Sound Effects</string>
+    <string name="vibration_label">Haptic Vibration</string>
+    <string name="version_label">Version 1.0.0</string>
+    <string name="swap_flip">SWAP / FLIP</string>
+    <string name="ad_banner_label">Mirror Split · Ad</string>
+    <string name="paused_title">Paused</string>
+    <string name="resume">Resume</string>
+    <string name="restart">Restart</string>
+    <string name="home">Home</string>
+    <string name="game_over_title">Shattered</string>
+    <string name="level_complete_title">Level Clear</string>
+    <string name="next_level">Next Level</string>
+    <string name="play_again">Play Again</string>
+    <string name="revive_with_ad">Watch Ad to Revive + Shield</string>
+    <string name="claim_reward">Claim</string>
+    <string name="claimed">Claimed</string>
+    <string name="select_level">Select Level</string>
+    <string name="reset_progress">Reset Progress</string>
+    <string name="close">Close</string>
+    <string name="cd_settings">Open settings</string>
+    <string name="cd_pause">Pause game</string>
+    <string name="cd_back">Go back</string>
+    <string name="cd_swap_polarity">Swap left and right polarity</string>
+    <string name="cd_coin_icon">Coins</string>
+    <string name="cd_shield">Shield active</string>
+    <string name="cd_slowmo">Slow motion active</string>
+    <string name="cd_magnet">Magnet active</string>
+</resources>
