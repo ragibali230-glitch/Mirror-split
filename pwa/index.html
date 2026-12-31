@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Mirror Split</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./logo.png" />
+  <link rel="apple-touch-icon" href="./logo.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <canvas id="gameCanvas" aria-label="Mirror Split game canvas"></canvas>
+
+    <!-- HOME OVERLAY -->
+    <section id="homeScreen" class="screen-overlay home-screen" aria-label="Main Menu">
+      <header class="top-bar">
+        <div class="coin-pill" aria-label="Coins">
+          <span class="coin-dot" aria-hidden="true"></span>
+          <span id="homeCoins">0</span>
+        </div>
+        <button id="btnSettings" class="icon-btn" type="button" aria-label="Open settings">&#9881;&#65039;</button>
+      </header>
+
+      <div class="home-hero">
+        <div class="title-lockup">
+          <span class="title-left">MIRROR</span>
+          <span class="title-divider" aria-hidden="true"></span>
+          <span class="title-right">SPLIT</span>
+        </div>
+        <p class="tagline">Two worlds. One reflex.</p>
+        <div id="homeBestPill" class="best-pill hidden">BEST <span id="homeBest">0</span></div>
+      </div>
+
+      <div class="home-actions">
+        <button id="btnPlayLevels" class="btn-primary" type="button">
+          <span class="btn-arrow" aria-hidden="true">&#9654;</span>
+          <span id="playLevelsLabel">PLAY LEVELS &middot; LVL 1</span>
+        </button>
+        <button id="btnPlayEndless" class="btn-secondary" type="button">
+          <span aria-hidden="true">&#8734;</span>
+          <span>ENDLESS</span>
+        </button>
+
+        <div class="compact-row">
+          <button id="btnLevelsGrid" class="compact-tile" type="button">
+            <span class="tile-icon" aria-hidden="true">&#9638;</span>
+            <span>Levels</span>
+          </button>
+          <button id="btnSkins" class="compact-tile accent-cyan" type="button">
+            <span class="tile-icon" aria-hidden="true">&#10022;</span>
+            <span>Skins</span>
+          </button>
+          <button id="btnDaily" class="compact-tile accent-gold" type="button">
+            <span class="tile-icon" aria-hidden="true">&#9733;</span>
+            <span>Daily</span>
+            <span id="dailyDot" class="badge-dot hidden" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="ad-banner" role="complementary" aria-label="Advertisement placeholder">
+        <span class="ad-chip">AD</span>
+        <span>Mirror Split &middot; Ad</span>
+      </div>
+    </section>
+
+    <!-- IN-GAME HUD -->
+    <section id="hudOverlay" class="hud-overlay hidden" aria-label="Game HUD">
+      <div class="hud-top">
+        <div class="hud-row">
+          <div class="hud-score-card">
+            <div id="hudModeLabel" class="hud-mode">LVL 1</div>
+            <div id="hudScore" class="hud-score">0 pts</div>
+          </div>
+
+          <div class="hud-indicators">
+            <div id="hudComboPill" class="combo-pill hidden">x2</div>
+            <div id="ringShield" class="power-ring hidden" title="Shield active">
+              <svg viewBox="0 0 36 36">
+                <circle class="ring-bg" cx="18" cy="18" r="15"></circle>
+                <circle class="ring-fg shield" cx="18" cy="18" r="15" stroke-dasharray="94.25" stroke-dashoffset="0"></circle>
+              </svg>
+              <span>S</span>
+            </div>
+            <div id="ringSlowMo" class="power-ring hidden" title="Slow-Mo active">
+              <svg viewBox="0 0 36 36">
+                <circle class="ring-bg" cx="18" cy="18" r="15"></circle>
+                <circle id="ringSlowMoArc" class="ring-fg slowmo" cx="18" cy="18" r="15" stroke-dasharray="94.25" stroke-dashoffset="0"></circle>
+              </svg>
+              <span>T</span>
+            </div>
+            <div id="ringMagnet" class="power-ring hidden" title="Magnet active">
+              <svg viewBox="0 0 36 36">
+                <circle class="ring-bg" cx="18" cy="18" r="15"></circle>
+                <circle id="ringMagnetArc" class="ring-fg magnet" cx="18" cy="18" r="15" stroke-dasharray="94.25" stroke-dashoffset="0"></circle>
+              </svg>
+              <span>M</span>
+            </div>
+          </div>
+
+          <div class="hud-right">
+            <div class="coin-pill compact">
+              <span class="coin-dot" aria-hidden="true"></span>
+              <span id="hudCoins">0</span>
+            </div>
+            <button id="btnPause" class="icon-btn small" type="button" aria-label="Pause game">&#10074;&#10074;</button>
+          </div>
+        </div>
+
+        <div class="progress-track">
+          <div id="hudProgressBar" class="progress-fill"></div>
+        </div>
+
+        <div id="tutorialHint" class="tutorial-hint hidden">
+          Drag to steer both orbs &middot; Double-tap or Space to flip
+        </div>
+      </div>
+
+      <div class="hud-bottom">
+        <button id="btnSwapFlip" class="swap-btn" type="button" aria-label="Swap polarity">
+          <span>&#8644;</span>
+          <span>SWAP / FLIP</span>
+        </button>
+        <div class="ad-banner" role="complementary" aria-label="Advertisement placeholder">
+          <span class="ad-chip">AD</span>
+          <span>Mirror Split &middot; Ad</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAUSE MODAL -->
+    <div id="pauseModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
+      <div class="modal-card narrow">
+        <h2 id="pauseTitle">Paused</h2>
+        <button id="btnResume" class="btn-primary full" type="button">Resume</button>
+        <button id="btnPauseRestart" class="btn-outline full" type="button">Restart</button>
+        <button id="btnPauseHome" class="btn-ghost full" type="button">Home</button>
+      </div>
+    </div>
+
+    <!-- LEVEL COMPLETE MODAL -->
+    <div id="levelCompleteModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="clearTitle">
+      <div class="modal-card emerald-border">
+        <div class="trophy-badge" aria-hidden="true">&#127942;</div>
+        <h2 id="clearTitle">LEVEL 1 CLEAR</h2>
+        <p id="clearTier" class="tier-caption">Warm-Up</p>
+        <div class="stats-grid">
+          <div class="stat-tile"><span>SCORE</span><strong id="clearScore">0</strong></div>
+          <div class="stat-tile"><span>COINS</span><strong id="clearCoins" class="gold">+0</strong></div>
+          <div class="stat-tile"><span>CLOSE</span><strong id="clearClose" class="cyan">0</strong></div>
+        </div>
+        <button id="btnNextLevel" class="btn-emerald full" type="button">Next Level</button>
+        <div class="modal-link-row">
+          <button id="btnClearRestart" class="btn-ghost" type="button">Restart</button>
+          <button id="btnClearHome" class="btn-ghost" type="button">Home</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- GAME OVER MODAL -->
+    <div id="gameOverModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="gameOverTitle">
+      <div class="modal-card magenta-border">
+        <h2 id="gameOverTitle">Shattered</h2>
+        <div id="newHighBadge" class="new-high-badge hidden">NEW HIGH SCORE</div>
+        <div class="stats-grid">
+          <div class="stat-tile"><span>SCORE</span><strong id="overScore">0</strong></div>
+          <div class="stat-tile"><span>BEST</span><strong id="overBest" class="cyan">0</strong></div>
+          <div class="stat-tile"><span>COINS</span><strong id="overCoins" class="gold">+0</strong></div>
+        </div>
+        <button id="btnReviveAd" class="btn-shield full" type="button">Watch Ad to Revive + Shield</button>
+        <button id="btnPlayAgain" class="btn-primary full" type="button">Play Again</button>
+        <button id="btnOverHome" class="btn-ghost full" type="button">Home</button>
+      </div>
+    </div>
+
+    <!-- LEVEL PICKER MODAL -->
+    <div id="levelsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="levelsTitle">
+      <div class="modal-card wide">
+        <div class="modal-header">
+          <div>
+            <h2 id="levelsTitle">Select Level</h2>
+            <p class="modal-sub">50+ escalating dual-world stages</p>
+          </div>
+          <button class="icon-btn close-btn" data-close="levelsModal" type="button" aria-label="Close">&times;</button>
+        </div>
+        <div id="levelsGrid" class="levels-grid"></div>
+      </div>
+    </div>
+
+    <!-- SKINS SHOP MODAL -->
+    <div id="skinsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="skinsTitle">
+      <div class="modal-card wide scrollable">
+        <div class="modal-header">
+          <h2 id="skinsTitle">Skins &amp; Trails</h2>
+          <div class="modal-header-right">
+            <div class="coin-pill compact">
+              <span class="coin-dot" aria-hidden="true"></span>
+              <span id="shopCoins">0</span>
+            </div>
+            <button class="icon-btn close-btn" data-close="skinsModal" type="button" aria-label="Close">&times;</button>
+          </div>
+        </div>
+        <div class="shop-section-label cyan">ORB SHAPES</div>
+        <div id="shapesList" class="shop-list"></div>
+        <div class="shop-section-label magenta">GLOW TRAILS</div>
+        <div id="trailsList" class="shop-list"></div>
+      </div>
+    </div>
+
+    <!-- DAILY CHALLENGE MODAL -->
+    <div id="dailyModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="dailyTitle">
+      <div class="modal-card narrow">
+        <div class="modal-header">
+          <h2 id="dailyTitle">Daily Challenge</h2>
+          <button class="icon-btn close-btn" data-close="dailyModal" type="button" aria-label="Close">&times;</button>
+        </div>
+        <div class="daily-box">
+          <div id="dailyName" class="daily-name">Daily Goal</div>
+          <div id="dailyDesc" class="daily-desc">Complete today's goal for bonus coins.</div>
+          <div class="progress-track tall">
+            <div id="dailyBar" class="progress-fill gold"></div>
+          </div>
+          <div class="daily-meta">
+            <span id="dailyCount">0 / 5</span>
+            <span id="dailyReward" class="gold">+100 coins</span>
+          </div>
+        </div>
+        <button id="btnClaimDaily" class="btn-gold full" type="button" disabled>Claim</button>
+      </div>
+    </div>
+
+    <!-- SETTINGS MODAL -->
+    <div id="settingsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="modal-card narrow">
+        <div class="modal-header">
+          <h2 id="settingsTitle">Settings</h2>
+          <button class="icon-btn close-btn" data-close="settingsModal" type="button" aria-label="Close">&times;</button>
+        </div>
+        <label class="toggle-row">
+          <span>Sound Effects</span>
+          <input id="toggleSound" type="checkbox" checked />
+        </label>
+        <label class="toggle-row">
+          <span>Haptic Vibration</span>
+          <input id="toggleVibration" type="checkbox" checked />
+        </label>
+        <hr class="divider" />
+        <div class="settings-footer">
+          <span class="version-text">Version v1.0.0</span>
+          <button id="btnResetProgress" class="btn-danger-text" type="button">Reset Progress</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- BALANCED ADMOB HOOK MODAL -->
+    <div id="adModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="adModalTitle">
+      <div class="modal-card narrow cyan-border">
+        <h2 id="adModalTitle">Sponsor Break</h2>
+        <p id="adModalSub" class="modal-sub">AdMob hook</p>
+        <button id="btnAdContinue" class="btn-primary full" type="button" disabled>Continue in 2s</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
